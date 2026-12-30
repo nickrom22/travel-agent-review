@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rate your travel agent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap">
+<style>
+  :root { color-scheme: light; --sky: #9edcf5; --blue: #0a3d7a; --orange: #ff6b1a; --ink: #0c2440; --soft: #48607c; --line: #c9dbe8; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font: 17px/1.5 Outfit, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+  .wrap { width: min(820px, 100% - 32px); margin-inline: auto; }
+
+  header { padding-top: clamp(28px, 6vw, 56px); }
+  h1 { margin: 0 0 10px; font-size: clamp(34px, 7vw, 52px); line-height: 1.05; font-weight: 800; color: var(--blue); }
+  header p { margin: 0; max-width: 56ch; }
+  .agency { font-weight: 700; margin-bottom: 14px; }
+  .scene { display: block; width: 100%; height: clamp(170px, 32vw, 300px); margin-top: 8px; }
+
+  .road { background: var(--blue); padding: 14px 0 56px; }
+  .pass { margin-bottom: 18px; display: grid; grid-template-columns: 1fr 190px; background: #fff; border-radius: 16px; overflow: hidden; }
+  .pass > div { padding: 22px 24px; }
+  .pass .stub { background: var(--orange); border-left: 3px dashed #fff; }
+  .route { font-size: clamp(22px, 4.6vw, 32px); font-weight: 800; line-height: 1.15; margin: 0 0 14px; }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; margin: 0; }
+  .stub dl { grid-template-columns: 1fr; }
+  dt { font-size: 14px; color: var(--soft); }
+  .stub dt { color: var(--ink); }
+  dd { margin: 0; font-weight: 700; line-height: 1.25; }
+
+  section { background: #fff; border-radius: 16px; padding: clamp(20px, 4vw, 32px); margin-bottom: 18px; }
+  h2 { margin: 0 0 4px; font-size: 26px; line-height: 1.15; color: var(--blue); }
+  .note { margin: 0 0 12px; color: var(--soft); }
+  fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 14px 0; }
+  legend { float: left; width: 100%; padding: 0; font-weight: 500; }
+  legend + * { clear: both; }
+
+  .rate { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; }
+  .rate legend { float: none; display: contents; }
+  .stars { display: flex; }
+  .stars label { position: relative; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; border-radius: 8px; }
+  .stars input, .chips input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .stars svg { width: 32px; height: 32px; fill: #dce7ef; stroke: #7f98ae; stroke-width: 1.2; }
+  .stars label:has(input:checked) svg, .stars label:has(~ label input:checked) svg { fill: var(--orange); stroke: #b84300; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
+  .chips label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 22px; line-height: 1.25; cursor: pointer; }
+  .chips label:hover { border-color: var(--blue); }
+  .chips label:has(:checked) { background: var(--blue); border-color: var(--blue); color: #fff; }
+  label:has(:focus-visible), button:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+  .text { display: block; padding: 12px 0; font-weight: 500; }
+  textarea { display: block; width: 100%; min-height: 92px; margin-top: 8px; padding: 12px; font: inherit; font-weight: 400; color: inherit; background: #f3f9fc; border: 2px solid var(--line); border-radius: 10px; resize: vertical; }
+
+  button { min-height: 52px; padding: 12px 30px; border: 0; border-radius: 26px; background: var(--orange); color: var(--ink); font: 700 18px/1.2 Outfit, "Segoe UI", sans-serif; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .actions { text-align: center; color: #fff; padding-top: 10px; }
+  .actions p { margin: 14px 0 0; }
+  [hidden] { display: none !important; }
+
+  #done { text-align: center; padding-block: 48px; }
+  .stamp { display: inline-block; margin-bottom: 26px; padding: 12px 24px; border: 5px double var(--orange); border-radius: 12px; color: #b84300; font-size: clamp(24px, 6vw, 34px); font-weight: 800; line-height: 1.1; transform: rotate(-6deg); }
+  #done p { max-width: 48ch; margin: 12px auto 0; }
+
+  @media (max-width: 600px) {
+    .pass { grid-template-columns: 1fr; }
+    .pass .stub { border-left: 0; border-top: 3px dashed #fff; }
+    .stub dl { grid-template-columns: 1fr 1fr; }
+    .pass > div:first-child dl { grid-template-columns: 1fr 1fr; }
+    .rate { grid-template-columns: 1fr; }
+    .stars { margin-left: -6px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="agency">Strong Like Bull Travel</p>
+    <h1>How was your trip, Megan?</h1>
+    <p>Please rate your travel agent, who was also your driver, your scheduler and the entire customer service department.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A car on the road with a plane flying overhead">
+    <circle cx="600" cy="225" r="105" fill="#ffd166"/>
+    <path d="M0 235Q180 130 380 205T760 190T1200 170V300H0Z" fill="#5fb4dc"/>
+    <path d="M0 262Q250 195 520 245T1200 225V300H0Z" fill="#2b7fb8"/>
+    <g fill="#fff"><path d="M300 92a24 24 0 0 1 44-12 30 30 0 0 1 55 8 18 18 0 0 1 2 36H306a17 17 0 0 1-6-32Z"/><path d="M930 122a18 18 0 0 1 34-9 23 23 0 0 1 42 7 14 14 0 0 1 1 27H934a13 13 0 0 1-4-25Z"/></g>
+    <g transform="translate(700 72) rotate(-10)">
+      <path d="M-190 10H-20" stroke="#fff" stroke-width="5" stroke-dasharray="16 14"/>
+      <path d="M0 -6L-14 -40H6L34 -6Z" fill="#ff6b1a"/>
+      <path d="M0 -8H128Q160 -4 164 10Q150 22 120 22H20Q0 20 0 -8Z" fill="#fff"/>
+      <path d="M4 10H164Q150 22 120 22H20Q8 21 4 10Z" fill="#d4e6f1"/>
+      <path d="M66 10H100L62 54H44Z" fill="#0a3d7a"/>
+      <g fill="#0a3d7a"><circle cx="50" cy="2" r="3.5"/><circle cx="66" cy="2" r="3.5"/><circle cx="82" cy="2" r="3.5"/><circle cx="98" cy="2" r="3.5"/><path d="M132 -4Q146 -2 152 4H132Z"/></g>
+    </g>
+    <path d="M0 272H1200V300H0Z" fill="#0a3d7a"/>
+    <g transform="translate(470 186)">
+      <ellipse cx="125" cy="96" rx="130" ry="7" fill="#062a56"/>
+      <path d="M64 -2h50v18H64z" fill="#7a3e1d"/><path d="M122 2h36v14h-36z" fill="#0a3d7a"/><path d="M80 -2v-7h18v7" fill="none" stroke="#7a3e1d" stroke-width="4"/>
+      <path d="M8 84Q0 52 22 46L46 42Q62 14 86 14H150Q172 16 192 44L230 52Q250 58 246 84Z" fill="#ff6b1a"/>
+      <path d="M3 68H248Q249 76 246 84H8Q4 76 3 68Z" fill="#d94f06"/>
+      <path d="M62 42Q74 24 88 24H112V42ZM122 24H148Q162 26 176 42H122Z" fill="#dff4fd"/>
+      <circle cx="98" cy="35" r="7" fill="#0c2440"/><circle cx="146" cy="35" r="7" fill="#0c2440"/>
+      <path d="M232 56l14 4v8h-14z" fill="#ffe9a8"/>
+      <g fill="#0c2440"><circle cx="58" cy="82" r="19"/><circle cx="192" cy="82" r="19"/></g><g fill="#c9dbe8"><circle cx="58" cy="82" r="8"/><circle cx="192" cy="82" r="8"/></g>
+    </g>
+  </svg>
+</header>
+
+<main class="road">
+  <div class="wrap">
+    <div class="pass">
+      <div>
+        <p class="route">America to Amsterdam</p>
+        <dl>
+          <div><dt>Passenger</dt><dd>Megan</dd></div>
+          <div><dt>Length of stay</dt><dd>1 week</dd></div>
+          <div><dt>Class</dt><dd>Family</dd></div>
+        </dl>
+      </div>
+      <div class="stub">
+        <dl>
+          <div><dt>Seat</dt><dd>Passenger side</dd></div>
+          <div><dt>Driver</dt><dd>Also Nick</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <form id="form">
+      <section>
+        <h2>Planning and booking</h2>
+        <p class="note">Five stars is best. Skip anything that didn't come up.</p>
+        <div data-group="planning"></div>
+      </section>
+      <section>
+        <h2>Ground transportation</h2>
+        <p class="note">Your driver has asked us to remind you that this service was free.</p>
+        <div data-group="driving"></div>
+      </section>
+      <section>
+        <h2>Customer experience</h2>
+        <p class="note">For quality assurance and family group chat purposes.</p>
+        <div data-group="fun"></div>
+      </section>
+      <section>
+        <h2>In your own words</h2>
+        <p class="note">Your agent will really read these.</p>
+        <div data-group="words"></div>
+      </section>
+      <section>
+        <h2>Final verdict</h2>
+        <p class="note">The first rating is for honesty. The last one is for our records.</p>
+        <div data-group="verdict"></div>
+      </section>
+      <div class="actions">
+        <button id="send" type="submit">Submit my review</button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+
+    <section id="failed" hidden>
+      <h2>Your review missed its connection</h2>
+      <p>It didn't send. You can try the button again, or copy your answers and message them to Nick.</p>
+      <label class="text" for="backup">Your answers<textarea id="backup" readonly rows="8"></textarea></label>
+      <button id="copy" type="button">Copy my answers</button>
+    </section>
+
+    <section id="done" tabindex="-1" hidden>
+      <div class="stamp">Review received</div>
+      <h2>Thank you for travelling with Strong Like Bull Travel</h2>
+      <p>Your feedback has been sent straight to management, who is also Nick.</p>
+      <p>Refund requests are denied in advance. Safe travels home, Megan!</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+  // Answers are emailed through FormSubmit (https://formsubmit.co).
+  const ENDPOINT = "https://formsubmit.co/ajax/wizardlizarduwu@gmail.com";
+  const DRAFT = "travel-agent-review";
+
+  // type: stars | one (pick one) | many (pick any) | text
+  const questions = {
+    planning: [
+      ["itinerary", "stars", "The itinerary"],
+      ["coordination", "stars", "Coordinating with everyone involved"],
+      ["updates", "stars", "Keeping you in the loop on the plans"],
+      ["changes", "stars", "Handling changes of plan"],
+      ["pace", "stars", "Balance of doing things and resting"]
+    ],
+    driving: [
+      ["safety", "stars", "Feeling safe in the car"],
+      ["punctual", "stars", "Being on time"],
+      ["music", "stars", "Music selection"],
+      ["chat", "stars", "In-car conversation"],
+      ["parking", "one", "How would you describe the parking?", ["Flawless", "Between the lines, mostly", "We walked a bit", "I closed my eyes"]]
+    ],
+    fun: [
+      ["minutes", "one", "How often were you told something was \u201cabout 20 minutes away\u201d?", ["Never", "Once or twice", "Daily", "It was never 20 minutes"]],
+      ["transit", "one", "How did your driver compare to Dutch public transport?", ["More reliable", "About the same, fewer bikes", "Slower, better commentary", "I miss my bike"]],
+      ["recover", "many", "What will you need time to recover from? Pick all that apply.", ["Portion sizes", "Driving everywhere", "Board games", "A never ending cough", "Nick"]],
+      ["rival", "one", "Did you ever consider switching travel agents?", ["No", "No, but louder", "Briefly, in traffic", "There were other agents?"]],
+      ["tip", "many", "How will you be tipping your agent? Pick all that apply.", ["Stroopwafels", "A free place to stay in Amsterdam", "A postcard", "Compliments only"]]
+    ],
+    words: [
+      ["best", "text", "What was the highlight of your visit?"],
+      ["improve", "text", "What could your agent do better next time?"],
+      ["next", "text", "What should be on the itinerary for your next visit?"],
+      ["complaints", "text", "Formal complaints (these will be ignored in the order they were received)"]
+    ],
+    verdict: [
+      ["overall", "stars", "Your trip overall"],
+      ["again", "one", "Would you book with this agent again?", ["Yes", "Yes, but I pick the music", "Only if Nick visits Amsterdam first", "My lawyer will be in touch"]],
+      ["official", "one", "Official rating of your travel agent", ["5 stars", "Vijf sterren", "10 stars, rounded down to 5"]]
+    ]
+  };
+  const all = Object.values(questions).flat();
+  const $ = id => document.getElementById(id);
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg>';
+
+  const draw = ([id, type, label, options]) => {
+    if (type === "text") return `<label class="text" for="${id}">${label}<textarea id="${id}" name="${id}"></textarea></label>`;
+    if (type === "stars") return `<fieldset class="rate"><legend><span>${label}</span></legend><div class="stars">${[1, 2, 3, 4, 5].map(n =>
+      `<label><input type="radio" id="${id}-${n}" name="${id}" value="${n}" aria-label="${n} out of 5">${star}</label>`).join("")}</div></fieldset>`;
+    return `<fieldset><legend>${label}</legend><div class="chips">${options.map((o, i) =>
+      `<label><input type="${type === "one" ? "radio" : "checkbox"}" id="${id}-${i}" name="${id}" value="${o}">${o}</label>`).join("")}</div></fieldset>`;
+  };
+  for (const box of document.querySelectorAll("[data-group]")) box.innerHTML = questions[box.dataset.group].map(draw).join("");
+
+  const form = $("form");
+
+  // Keep an unfinished review on this device, in case the page is closed mid-flight.
+  try {
+    for (const [name, value] of JSON.parse(localStorage.getItem(DRAFT) || "[]")) {
+      const field = form.elements[name];
+      if (!field) continue;
+      if (field.tagName === "TEXTAREA") field.value = value;
+      else for (const input of field) if (input.value === value) input.checked = true;
+    }
+  } catch {}
+  form.addEventListener("input", () => {
+    try { localStorage.setItem(DRAFT, JSON.stringify([...new FormData(form)])); } catch {}
+  });
+
+  const answers = () => {
+    const data = new FormData(form);
+    return Object.fromEntries(all.map(([id, type, label]) => {
+      const value = data.getAll(id).join(", ").trim();
+      return [label, value ? value + (type === "stars" ? " / 5" : "") : "(skipped)"];
+    }));
+  };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (![...new FormData(form)].some(([, v]) => v.trim())) {
+      $("status").textContent = "This review is blank. Your agent worked hard, so please answer at least one question.";
+      return;
+    }
+    const reply = answers();
+    $("send").disabled = true;
+    $("status").textContent = "Sending your review\u2026";
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: "Megan's travel agent review", _template: "table", ...reply })
+      });
+      const result = await res.json();
+      if (!res.ok || String(result.success) !== "true") throw new Error(result.message || "Not sent");
+      try { localStorage.removeItem(DRAFT); } catch {}
+      form.hidden = $("failed").hidden = true;
+      document.querySelector(".pass").hidden = true;
+      $("done").hidden = false;
+      $("done").focus();
+    } catch (err) {
+      console.error("Review not sent:", err);
+      $("backup").value = Object.entries(reply).map(([q, a]) => `${q}\n${a}`).join("\n\n");
+      $("failed").hidden = false;
+      $("status").textContent = "That didn't send. See below.";
+      $("send").textContent = "Try again";
+    }
+    $("send").disabled = false;
+  });
+
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("backup").value); $("copy").textContent = "Copied"; }
+    catch { $("backup").select(); $("copy").textContent = "Selected, now copy it"; }
+  });
+}
+</script>
+</body>
+</html>
